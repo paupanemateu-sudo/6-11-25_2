@@ -1,0 +1,249 @@
+/* Fonts carregades des de HTML */
+:root {
+  --dur: 700ms;
+  --bg-dark: #080812;
+  --glass: rgba(255,255,255,0.06);
+
+  /* colors base per estats (només referència) */
+  --happy-a: #fff7cc;
+  --happy-b: #ffd54f;
+  --trist-a: #d7edff;
+  --trist-b: #8fc6ff;
+  --enfadat-a: #ffd6d6;
+  --enfadat-b: #ff6b6b;
+  --relaxat-a: #e6fff0;
+  --relaxat-b: #87e8b3;
+  --neutre-a: #efe6ff;
+  --neutre-b: #cdaeff;
+}
+
+/* RESET BÀSIC */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+body {
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: radial-gradient(1200px 800px at 10% 10%, #101022 0%, #07070d 30%, #020204 100%);
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow:hidden;
+}
+
+/* PANELL CENTRAL (CARTÓ DE VIDRE) */
+.app {
+  width: min(940px, 94%);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 20px 60px rgba(2,6,23,0.6);
+  padding: 2.6rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1.4rem;
+  transition: box-shadow var(--dur) ease, background var(--dur) ease;
+}
+
+/* HEADER */
+.header { text-align:center; margin-bottom: 0.2rem; }
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+  letter-spacing: 0.6px;
+  margin-bottom:0.1rem;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.6);
+}
+.subtitle {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.98rem;
+}
+
+/* CARD INTERIOR: layout 2 column (img + controls/text) */
+.card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1.6rem;
+  align-items: center;
+}
+
+/* Responsiu: 1 columna */
+@media (max-width: 880px) {
+  .card { grid-template-columns: 1fr; }
+}
+
+/* LEFT: text + buttons */
+.left { padding: 0.6rem 1rem; }
+.mood-text { 
+  min-height: 72px; 
+  display:flex; 
+  align-items:center; 
+  justify-content:center;
+  margin-bottom:1.1rem;
+}
+.mood-text p {
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  text-align:center;
+  line-height:1.2;
+  margin:0 auto;
+  max-width: 560px;
+  transition: color var(--dur) ease, transform var(--dur) ease;
+  padding: 0 0.6rem;
+}
+
+/* BOTONERA */
+.controls {
+  display:flex;
+  gap: .75rem;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.m-btn {
+  --padx: 14px;
+  --pady: 10px;
+  padding: var(--pady) var(--padx);
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #07101a;
+  transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms ease, filter 220ms ease;
+  box-shadow: 0 6px 20px rgba(8,8,12,0.45);
+  position: relative;
+  overflow: hidden;
+}
+/* reflex i glow del botó */
+.m-btn::before {
+  content: "";
+  position: absolute;
+  left: -40%;
+  top: -30%;
+  width: 150%;
+  height: 150%;
+  transform: rotate(25deg) translateX(-10%);
+  background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02));
+  opacity: 0;
+  transition: opacity 260ms ease, transform 360ms ease;
+}
+.m-btn:hover { transform: translateY(-6px) scale(1.02); filter: brightness(1.04); }
+.m-btn:hover::before { opacity: 1; transform: rotate(25deg) translateX(0%); }
+
+/* estil reset */
+.m-btn.reset { color: #fff; background: linear-gradient(135deg,#444,#777); box-shadow: 0 8px 30px rgba(0,0,0,0.55); }
+
+/* RIGHT: imatge amb marc i transició suau */
+.right { display:flex; justify-content:center; align-items:center; }
+.photo-wrap {
+  width: 100%;
+  max-width: 340px;
+  height: 220px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 18px 50px rgba(2,6,23,0.6);
+  overflow:hidden;
+  transition: transform var(--dur) ease, box-shadow var(--dur) ease, background var(--dur) ease;
+}
+.photo-wrap img {
+  width: 170px;
+  height: auto;
+  border-radius: 10px;
+  object-fit:cover;
+  transition: transform 520ms cubic-bezier(.2,.9,.2,1), opacity 360ms ease;
+  will-change: transform, opacity;
+}
+
+/* FOOTER */
+.note { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+/* -------------- THEMES: cada estat aplica estils globals al BODY via class (JS) -------------- */
+/* DEFAULT NEUTRE (class .neutral a .app ja posada) */
+.app.neutre {
+  --accent-1: var(--neutre-a);
+  --accent-2: var(--neutre-b);
+  --text-prim: #ac4949;
+  --panel-glow: rgb(255, 255, 255);
+}
+.app.neutre .m-btn { background: linear-gradient(135deg,var(--neutre-a),var(--neutre-b)); color:#130e25; box-shadow: 0 10px 30px rgba(126,87,194,0.22); }
+.app.neutre .photo-wrap { background: linear-gradient(135deg, rgba(193,178,255,0.06), rgba(114,85,255,0.03)); }
+.app.neutre .mood-text p { color: #0f0720; }
+
+/* HAPPY */
+.app.felic {
+  --accent-1: var(--happy-a);
+  --accent-2: var(--happy-b);
+  --text-prim: #2b2a12;
+}
+.app.felic { background-image: radial-gradient(800px 400px at 10% 10%, rgba(255,243,204,0.06), transparent); box-shadow: 0 30px 90px rgba(255,210,80,0.06); }
+.app.felic .m-btn { background: linear-gradient(135deg,var(--happy-a),var(--happy-b)); color:#1a1306; box-shadow: 0 12px 40px rgba(255,200,70,0.18); }
+.app.felic .photo-wrap { background: linear-gradient(135deg, rgba(255,247,224,0.06), rgba(255,234,179,0.03)); transform: translateY(-4px); box-shadow: 0 30px 70px rgba(255,200,70,0.08); }
+.app.felic .mood-text p { color: #2b250a; font-family: 'Comfortaa', cursive; font-size: 1.42rem; }
+
+/* TRIST */
+.app.trist {
+  --accent-1: var(--trist-a);
+  --accent-2: var(--trist-b);
+}
+.app.trist { background-image: radial-gradient(800px 400px at 90% 20%, rgba(138,196,255,0.04), transparent); box-shadow: 0 30px 90px rgba(40,120,220,0.05); }
+.app.trist .m-btn { background: linear-gradient(135deg,var(--trist-a),var(--trist-b)); color:#03243b; box-shadow: 0 12px 40px rgba(30,140,255,0.12); }
+.app.trist .photo-wrap { background: linear-gradient(135deg, rgba(215,237,255,0.04), rgba(143,198,255,0.02)); transform: translateY(2px); }
+.app.trist .mood-text p { color: #052033; font-family: 'Playfair Display', serif; font-size: 1.38rem; }
+
+/* ENFADAT */
+.app.enfadat {
+  --accent-1: var(--enfadat-a);
+  --accent-2: var(--enfadat-b);
+}
+.app.enfadat { background-image: radial-gradient(900px 400px at 20% 80%, rgba(255,200,200,0.03), transparent); box-shadow: 0 30px 90px rgba(255,80,80,0.06); }
+.app.enfadat .m-btn { background: linear-gradient(135deg,var(--enfadat-a),var(--enfadat-b)); color:#260606; box-shadow: 0 12px 40px rgba(255,80,80,0.16); transform: scale(1); }
+.app.enfadat .photo-wrap { background: linear-gradient(135deg, rgba(255,214,214,0.04), rgba(255,120,120,0.02)); transform: translateY(0); }
+.app.enfadat .mood-text p { color: #360707; font-family: 'Kalam', cursive; font-size: 1.42rem; }
+
+/* RELAXAT */
+.app.relaxat {
+  --accent-1: var(--relaxat-a);
+  --accent-2: var(--relaxat-b);
+}
+.app.relaxat { background-image: radial-gradient(900px 400px at 80% 80%, rgba(200,255,235,0.04), transparent); box-shadow: 0 30px 90px rgba(60,210,140,0.05); }
+.app.relaxat .m-btn { background: linear-gradient(135deg,var(--relaxat-a),var(--relaxat-b)); color:#05321a; box-shadow: 0 12px 40px rgba(60,210,140,0.12); }
+.app.relaxat .photo-wrap { background: linear-gradient(135deg, rgba(230,255,240,0.04), rgba(135,232,176,0.02)); transform: translateY(4px); }
+.app.relaxat .mood-text p { color: #01371a; font-family: 'Quicksand', sans-serif; font-size: 1.36rem; }
+
+/* tiny helpers per transicions suaus */
+.app .photo-wrap, .app .m-btn, .app .mood-text p, .app { transition: all var(--dur) cubic-bezier(.2,.9,.2,1); }
+
+/* ACCESSIBILITY: focus */
+.m-btn:focus {
+  outline: 3px solid rgba(255,255,255,0.12);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.app.felic {
+    background: linear-gradient(135deg,#fff7cc,#ffd54f);
+    color: #2b250a;
+    font-family: 'Comfortaa', cursive;
+}
+.app.trist {
+    background: linear-gradient(135deg,#d7edff,#8fc6ff);
+    color: #052033;
+    font-family: 'Playfair Display', serif;
+}
+.app.enfadat {
+    background: linear-gradient(135deg,#ffd6d6,#ff6b6b);
+    color: #360707;
+    font-family: 'Kalam', cursive;
+}
+.app.relaxat {
+    background: linear-gradient(135deg,#e6fff0,#87e8b3);
+    color: #01371a;
+    font-family: 'Quicksand', sans-serif;
+}

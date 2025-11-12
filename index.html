@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>P.P.M</title>
+
+    <!-- FONTS: una per cada estat (i Poppins per defecte) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Comfortaa:wght@400;700&family=Playfair+Display:wght@600&family=Kalam:wght@400;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- favicon (s'inicialitza aquí i el JS el canviarà) -->
+    <link id="favicon" rel="icon" href="https://cdn-icons-png.flaticon.com/512/4319/4319100.png">
+
+    <link rel="stylesheet" href="estils.css" />
+  </head>
+
+  <body>
+    <main class="app neutral">
+      <header class="header">
+        <h1 class="title">Canvia el teu estat d'ànim!</h1>
+        <p class="subtitle">Avui em sento...</p>
+      </header>
+
+      <section class="card">
+        <div class="left">
+          <div class="mood-text">
+            <p id="estatText">Avui em sento neutre</p>
+          </div>
+
+          <nav class="controls" role="toolbar" aria-label="Canviar estat">
+            <button class="m-btn" id="felic" data-estat="felic">😊 Feliç</button>
+            <button class="m-btn" id="trist" data-estat="trist">😢 Trist</button>
+            <button class="m-btn" id="enfadat" data-estat="enfadat">😡 Enfadat</button>
+            <button class="m-btn" id="relaxat" data-estat="relaxat">😌 Relaxat</button>
+            <button class="m-btn reset" id="reinicia" data-estat="neutre">🔄 Reinicia</button>
+          </nav>
+        </div>
+
+        <div class="right">
+          <div class="photo-wrap">
+            <img id="imatgeEstat" src="img/happy.jpg" alt="imatge estat d'ànim" />
+          </div>
+        </div>
+      </section>
+
+      <footer class="note">
+        <small>Últim estat guardat automàticament</small>
+      </footer>
+    </main>
+
+    <script src="yeswecan.js"></script>
+  </body>
+</html>
